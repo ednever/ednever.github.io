@@ -123,16 +123,24 @@
   #hero {
     position: relative;
     height: 100vh; min-height: 700px;
-    display: flex; align-items: center; justify-content: center;
+    display: flex; align-items: center;
     overflow: hidden;
     background: var(--red-deep);
   }
   .hero-bg {
     position: absolute; inset: 0;
+  }
+  .hero-bg img, .menu-card-bg, .exp-bg {
+    display: block;
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .hero-bg::after {
+    content: '';
+    position: absolute; inset: 0;
     background:
-      radial-gradient(ellipse at 70% 40%, rgba(192,22,28,0.35) 0%, transparent 60%),
-      radial-gradient(ellipse at 20% 70%, rgba(122,12,16,0.4) 0%, transparent 50%),
-      linear-gradient(160deg, #0C0A09 0%, #1A0608 40%, #2A0A0D 70%, #0C0A09 100%);
+      linear-gradient(to bottom, rgba(12,10,9,0.78), transparent 22%, transparent 82%, rgba(12,10,9,0.6)),
+      linear-gradient(90deg, rgba(20,6,6,0.91) 0%, rgba(20,6,6,0.8) 35%, rgba(20,6,6,0.64) 49%, transparent 74%);
   }
   /* Ink texture overlay */
   .hero-texture {
@@ -183,9 +191,7 @@
   }
   .hero-content {
     position: relative;
-    text-align: center;
-    padding: 0 20px;
-    max-width: 800px;
+    margin: 0 24px 0 clamp(104px, 9vw, 180px);
   }
   .hero-eyebrow {
     font-family: 'Raleway', sans-serif;
@@ -199,7 +205,7 @@
   }
   .hero-title {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(48px, 7vw, 96px);
+    font-size: clamp(48px, 5.8vw, 96px);
     font-weight: 300;
     line-height: 1.05;
     color: var(--white);
@@ -214,7 +220,7 @@
     margin-top: 24px;
     font-size: 0.85rem;
     letter-spacing: 0.2em;
-    color: rgba(245,238,228,0.5);
+    color: var(--cream);
     text-transform: uppercase;
     animation: fadeUp 1s 0.7s both;
   }
@@ -224,12 +230,12 @@
     font-size: 1.25rem;
     font-weight: 300;
     font-style: italic;
-    color: rgba(245,238,228,0.65);
+    color: rgba(245,238,228,0.88);
     animation: fadeUp 1s 0.85s both;
   }
   .hero-ctas {
     margin-top: 52px;
-    display: flex; gap: 20px; justify-content: center; flex-wrap: wrap;
+    display: flex; gap: 20px; flex-wrap: wrap;
     animation: fadeUp 1s 1s both;
   }
   .btn-primary {
@@ -453,16 +459,9 @@
     transition: transform 0.6s ease;
   }
   .menu-card:hover .menu-card-bg { transform: scale(1.06); }
-  /* Chinese food themed backgrounds */
-  .card-1 { background: linear-gradient(135deg, #2A1410 0%, #4A1A14 40%, #1A0C0A 100%); }
-  .card-2 { background: linear-gradient(135deg, #1A1410 0%, #3A2A1A 40%, #0A0C0A 100%); }
-  .card-3 { background: linear-gradient(135deg, #0A1420 0%, #1A2A3A 40%, #0A0A14 100%); }
-  .card-4 { background: linear-gradient(135deg, #1A1010 0%, #2A1A14 40%, #140A08 100%); }
-  .card-5 { background: linear-gradient(135deg, #141810 0%, #1A2A14 40%, #0C1408 100%); }
-  .card-6 { background: linear-gradient(135deg, #1A1020 0%, #2A1A2A 40%, #0A0C14 100%); }
   .menu-card-overlay {
     position: absolute; inset: 0;
-    background: linear-gradient(to top, rgba(12,10,9,0.95) 0%, rgba(12,10,9,0.4) 50%, transparent 100%);
+    background: linear-gradient(to top, rgba(12,10,9,0.98) 0%, rgba(12,10,9,0.88) 23%, rgba(12,10,9,0.36) 47%, transparent 68%);
     transition: opacity 0.4s;
   }
   .menu-card-hanzi {
@@ -485,8 +484,7 @@
     font-size: 0.58rem;
     letter-spacing: 0.35em;
     text-transform: uppercase;
-    color: var(--gold);
-    opacity: 0.7;
+    color: var(--gold-light);
     margin-bottom: 8px;
   }
   .card-name {
@@ -499,12 +497,12 @@
   .card-name-cn {
     font-family: 'Noto Serif SC', serif;
     font-size: 0.8rem;
-    color: rgba(201,168,76,0.6);
+    color: var(--gold-light);
     margin-top: 4px;
   }
   .card-desc {
     font-size: 0.75rem;
-    color: rgba(245,238,228,0.45);
+    color: var(--cream);
     margin-top: 10px;
     line-height: 1.6;
     max-height: 0;
@@ -610,11 +608,6 @@
     transition: transform 0.7s ease;
   }
   .exp-cell:hover .exp-bg { transform: scale(1.05); }
-  .exp-bg-1 { background: linear-gradient(160deg, #1A0A08 0%, #3A1210 50%, #1A0808 100%); }
-  .exp-bg-2 { background: linear-gradient(160deg, #0A1020 0%, #1A2030 50%, #080C1A 100%); }
-  .exp-bg-3 { background: linear-gradient(160deg, #1A1A0A 0%, #2A2A10 50%, #101008 100%); }
-  .exp-bg-4 { background: linear-gradient(160deg, #100A20 0%, #201030 50%, #080A1A 100%); }
-  .exp-bg-5 { background: linear-gradient(160deg, #0A1A10 0%, #102A18 50%, #081008 100%); }
   .exp-overlay {
     position: absolute; inset: 0;
     background: linear-gradient(to top, rgba(12,10,9,0.8) 0%, transparent 60%);
@@ -625,7 +618,7 @@
     font-family: 'Cormorant Garamond', serif;
     font-size: 1rem;
     font-style: italic;
-    color: rgba(245,238,228,0.8);
+    color: var(--cream);
   }
   .exp-hanzi {
     position: absolute;
@@ -866,14 +859,27 @@
     .footer-grid { grid-template-columns: 1fr 1fr; gap: 40px; }
     .exp-grid { grid-template-columns: 1fr 1fr; }
     .exp-cell.tall { grid-row: auto; }
+    .exp-cell:last-child { grid-column: 1 / -1; }
     .exp-quote { grid-template-columns: 1fr; gap: 32px; }
     .menu-col-2 { grid-template-columns: 1fr; }
     .menu-header { flex-direction: column; gap: 32px; align-items: flex-start; }
     .hero-hanzi { display: none; }
     .hero-line, .hero-vertical { display: none; }
+    .hero-content { margin-left: 32px; }
   }
 
   @media (max-width: 600px) {
+    #hero { height: 100svh; min-height: 700px; align-items: flex-end; background: #20090b; }
+    .hero-bg { bottom: 30%; }
+    .hero-bg::after {
+      background: linear-gradient(to bottom, rgba(12,10,9,0.7), transparent 22%, transparent 43%, #20090b 100%);
+    }
+    .hero-content { margin: 0 24px 90px; }
+    .hero-eyebrow { color: var(--gold-light); opacity: 1; margin-bottom: 16px; }
+    .hero-sub { margin-top: 16px; }
+    .hero-ctas { gap: 12px; margin-top: 28px; }
+    .hero-ctas a { padding: 14px 18px; }
+    .hero-scroll { bottom: 12px; }
     .menu-grid { grid-template-columns: 1fr; }
     .footer-grid { grid-template-columns: 1fr; }
     .hero-title { font-size: 2.6rem; }
@@ -911,7 +917,10 @@
 
 <!-- HERO -->
 <section id="hero">
-  <div class="hero-bg"></div>
+  <picture class="hero-bg">
+    <source media="(max-width: 600px)" srcset="images/hero-noodles-mobile.webp">
+    <img src="images/hero-noodles.webp" width="1600" height="900" alt="" fetchpriority="high">
+  </picture>
   <div class="hero-texture"></div>
   <div class="hero-line"></div>
   <div class="hero-vertical">辛亥餐酒馆 · 塔林 · 二〇一一</div>
@@ -958,37 +967,7 @@
     <div class="about-visual reveal">
       <div class="about-accent-line"></div>
       <div class="about-img-wrap">
-        <!-- Decorative art element representing restaurant atmosphere -->
-        <svg viewBox="0 0 400 530" xmlns="http://www.w3.org/2000/svg" style="width:100%;height:100%;object-fit:cover;">
-          <defs>
-            <radialGradient id="g1" cx="40%" cy="35%" r="70%">
-              <stop offset="0%" stop-color="#4A1A14"/>
-              <stop offset="60%" stop-color="#1A0808"/>
-              <stop offset="100%" stop-color="#0A0505"/>
-            </radialGradient>
-            <filter id="blur1"><feGaussianBlur stdDeviation="2"/></filter>
-          </defs>
-          <rect width="400" height="530" fill="url(#g1)"/>
-          <!-- Lantern shapes -->
-          <ellipse cx="200" cy="80" rx="28" ry="45" fill="none" stroke="rgba(201,168,76,0.3)" stroke-width="1.5"/>
-          <line x1="200" y1="35" x2="200" y2="10" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <line x1="200" y1="125" x2="200" y2="140" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <ellipse cx="200" cy="80" rx="20" ry="36" fill="rgba(192,22,28,0.2)"/>
-          <!-- Chinese character -->
-          <text x="200" y="290" text-anchor="middle" font-family="serif" font-size="140" fill="rgba(201,168,76,0.07)" font-weight="bold">福</text>
-          <!-- Abstract brush strokes -->
-          <path d="M60 200 Q120 160 180 200 Q240 240 300 180" fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="3" stroke-linecap="round"/>
-          <path d="M80 320 Q160 280 200 340 Q240 400 340 360" fill="none" stroke="rgba(192,22,28,0.2)" stroke-width="2" stroke-linecap="round"/>
-          <!-- Bottom table suggestion -->
-          <rect x="50" y="440" width="300" height="3" rx="1" fill="rgba(201,168,76,0.15)"/>
-          <!-- Bowl shapes -->
-          <ellipse cx="170" cy="440" rx="35" ry="12" fill="rgba(201,168,76,0.1)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-          <path d="M135 440 Q155 480 170 482 Q185 480 205 440" fill="rgba(201,168,76,0.06)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
-          <ellipse cx="260" cy="440" rx="24" ry="8" fill="rgba(192,22,28,0.1)" stroke="rgba(192,22,28,0.2)" stroke-width="1"/>
-          <!-- Chopsticks -->
-          <line x1="220" y1="390" x2="240" y2="480" stroke="rgba(201,168,76,0.3)" stroke-width="1.5" stroke-linecap="round"/>
-          <line x1="225" y1="390" x2="247" y2="480" stroke="rgba(201,168,76,0.3)" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
+        <img src="images/noodle-making.webp" width="768" height="1024" loading="lazy" decoding="async" alt="A cook stretches a wide ribbon of noodle dough over a floured workbench.">
       </div>
       <div class="about-badge">
         <span class="badge-year">1911</span>
@@ -1037,7 +1016,7 @@
   </div>
   <div class="menu-grid">
     <div class="menu-card reveal">
-      <div class="menu-card-bg card-1"></div>
+      <img class="menu-card-bg" src="images/crispy-pork.webp" width="660" height="880" loading="lazy" decoding="async" alt="Crisp-skinned pork belly slices served with rice and pickled cabbage.">
       <div class="menu-card-overlay"></div>
       <div class="menu-card-hanzi">肉</div>
       <div class="menu-card-content">
@@ -1049,7 +1028,7 @@
       </div>
     </div>
     <div class="menu-card reveal">
-      <div class="menu-card-bg card-2"></div>
+      <img class="menu-card-bg" src="images/biang-biang.webp" width="660" height="880" loading="lazy" decoding="async" alt="Broad hand-pulled noodles dressed with chilli oil and scallions.">
       <div class="menu-card-overlay"></div>
       <div class="menu-card-hanzi">面</div>
       <div class="menu-card-content">
@@ -1061,7 +1040,7 @@
       </div>
     </div>
     <div class="menu-card reveal">
-      <div class="menu-card-bg card-3"></div>
+      <img class="menu-card-bg" src="images/dan-dan.webp" width="660" height="880" loading="lazy" decoding="async" alt="Noodles in sesame broth topped with minced meat, peanuts, bean sprouts and egg.">
       <div class="menu-card-overlay"></div>
       <div class="menu-card-hanzi">汤</div>
       <div class="menu-card-content">
@@ -1073,7 +1052,7 @@
       </div>
     </div>
     <div class="menu-card reveal">
-      <div class="menu-card-bg card-4"></div>
+      <img class="menu-card-bg" src="images/pork-wontons.webp" width="660" height="880" loading="lazy" decoding="async" alt="Delicately folded pork wontons with scallions in a clear golden broth.">
       <div class="menu-card-overlay"></div>
       <div class="menu-card-hanzi">饺</div>
       <div class="menu-card-content">
@@ -1085,7 +1064,7 @@
       </div>
     </div>
     <div class="menu-card reveal">
-      <div class="menu-card-bg card-5"></div>
+      <img class="menu-card-bg" src="images/prawn-skewers.webp" width="660" height="880" loading="lazy" decoding="async" alt="Seared prawns on bamboo skewers.">
       <div class="menu-card-overlay"></div>
       <div class="menu-card-hanzi">虾</div>
       <div class="menu-card-content">
@@ -1097,7 +1076,7 @@
       </div>
     </div>
     <div class="menu-card reveal">
-      <div class="menu-card-bg card-6"></div>
+      <img class="menu-card-bg" src="images/pandan-tangyuan.webp" width="660" height="880" loading="lazy" decoding="async" alt="White rice balls in pandan broth with a folded pandan leaf.">
       <div class="menu-card-overlay"></div>
       <div class="menu-card-hanzi">甜</div>
       <div class="menu-card-content">
@@ -1322,53 +1301,15 @@
   </div>
   <div class="exp-grid">
     <div class="exp-cell tall reveal">
-      <div class="exp-cell-inner" style="min-height: 600px;">
-        <div class="exp-bg exp-bg-1"></div>
-        <!-- Large vertical artwork -->
-        <svg viewBox="0 0 400 640" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
-          <defs>
-            <radialGradient id="rg1" cx="50%" cy="30%" r="70%">
-              <stop offset="0%" stop-color="#5A1510"/>
-              <stop offset="100%" stop-color="#1A0808"/>
-            </radialGradient>
-          </defs>
-          <rect width="400" height="640" fill="url(#rg1)"/>
-          <text x="200" y="380" text-anchor="middle" font-family="serif" font-size="260" fill="rgba(201,168,76,0.06)" font-weight="bold">餐</text>
-          <!-- Lantern string -->
-          <line x1="50" y1="0" x2="350" y2="0" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-          <line x1="100" y1="0" x2="100" y2="60" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-          <ellipse cx="100" cy="85" rx="16" ry="28" fill="rgba(192,22,28,0.5)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <line x1="200" y1="0" x2="200" y2="40" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-          <ellipse cx="200" cy="65" rx="14" ry="24" fill="rgba(192,22,28,0.4)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <line x1="300" y1="0" x2="300" y2="70" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-          <ellipse cx="300" cy="95" rx="18" ry="30" fill="rgba(192,22,28,0.5)" stroke="rgba(201,168,76,0.3)" stroke-width="1"/>
-          <!-- Ink brush line art -->
-          <path d="M40 200 C 80 160, 160 240, 200 200 C 240 160, 320 200, 360 180" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M40 300 C 100 260, 180 340, 240 290 C 290 250, 340 300, 380 280" fill="none" stroke="rgba(192,22,28,0.1)" stroke-width="3" stroke-linecap="round"/>
-          <!-- Table scene at bottom -->
-          <rect x="60" y="520" width="280" height="2" rx="1" fill="rgba(201,168,76,0.2)"/>
-          <ellipse cx="160" cy="520" rx="40" ry="12" fill="rgba(201,168,76,0.08)"/>
-          <ellipse cx="260" cy="520" rx="30" ry="10" fill="rgba(201,168,76,0.06)"/>
-          <line x1="230" y1="475" x2="245" y2="555" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
-          <line x1="235" y1="475" x2="252" y2="555" stroke="rgba(201,168,76,0.25)" stroke-width="1.5"/>
-        </svg>
+      <div class="exp-cell-inner">
+        <img class="exp-bg" src="images/dining-room.webp" width="900" height="900" loading="lazy" decoding="async" alt="Candlelight falls across a wooden table set with ceramic bowls and chopsticks.">
         <div class="exp-overlay"></div>
         <div class="exp-label">The Dining Room</div>
       </div>
     </div>
     <div class="exp-cell reveal">
       <div class="exp-cell-inner">
-        <div class="exp-bg exp-bg-2"></div>
-        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
-          <rect width="300" height="300" fill="#0A1828"/>
-          <text x="150" y="180" text-anchor="middle" font-family="serif" font-size="130" fill="rgba(201,168,76,0.07)" font-weight="bold">酒</text>
-          <circle cx="150" cy="130" r="60" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
-          <circle cx="150" cy="130" r="45" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="1"/>
-          <!-- Cocktail glass outline -->
-          <path d="M120 100 L180 100 L160 150 L140 150 Z" fill="rgba(201,168,76,0.05)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-          <line x1="150" y1="150" x2="150" y2="175" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-          <line x1="130" y1="175" x2="170" y2="175" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-        </svg>
+        <img class="exp-bg" src="images/mandarin-negroni.webp" width="640" height="640" loading="lazy" decoding="async" alt="A ruby-red Negroni with a curl of mandarin peel.">
         <div class="exp-overlay"></div>
         <div class="exp-hanzi">酒</div>
         <div class="exp-label">Craft Cocktails</div>
@@ -1376,19 +1317,7 @@
     </div>
     <div class="exp-cell reveal">
       <div class="exp-cell-inner">
-        <div class="exp-bg exp-bg-3"></div>
-        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
-          <rect width="300" height="300" fill="#141A08"/>
-          <text x="150" y="180" text-anchor="middle" font-family="serif" font-size="130" fill="rgba(201,168,76,0.07)" font-weight="bold">茶</text>
-          <!-- Tea cup -->
-          <ellipse cx="150" cy="140" rx="50" ry="15" fill="rgba(201,168,76,0.05)" stroke="rgba(201,168,76,0.2)" stroke-width="1"/>
-          <path d="M100 140 Q100 175 150 175 Q200 175 200 140" fill="rgba(201,168,76,0.04)" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
-          <path d="M200 152 Q220 152 220 162 Q220 172 200 165" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="1"/>
-          <!-- Steam -->
-          <path d="M130 110 Q125 95 132 80" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M150 108 Q145 93 152 78" fill="none" stroke="rgba(201,168,76,0.15)" stroke-width="1.5" stroke-linecap="round"/>
-          <path d="M170 110 Q165 95 172 80" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>
+        <img class="exp-bg" src="images/tea-service.webp" width="640" height="640" loading="lazy" decoding="async" alt="Amber tea pours from a clay teapot into a porcelain cup.">
         <div class="exp-overlay"></div>
         <div class="exp-hanzi">茶</div>
         <div class="exp-label">Tea Ceremony</div>
@@ -1396,50 +1325,15 @@
     </div>
     <div class="exp-cell reveal">
       <div class="exp-cell-inner">
-        <div class="exp-bg exp-bg-4"></div>
-        <svg viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
-          <rect width="300" height="300" fill="#100818"/>
-          <text x="150" y="180" text-anchor="middle" font-family="serif" font-size="130" fill="rgba(192,22,28,0.08)" font-weight="bold">夜</text>
-          <!-- Night scene stars -->
-          <circle cx="60" cy="60" r="1.5" fill="rgba(201,168,76,0.4)"/>
-          <circle cx="240" cy="40" r="1" fill="rgba(201,168,76,0.3)"/>
-          <circle cx="180" cy="80" r="1" fill="rgba(201,168,76,0.25)"/>
-          <circle cx="80" cy="100" r="1.5" fill="rgba(201,168,76,0.3)"/>
-          <circle cx="260" cy="90" r="1" fill="rgba(201,168,76,0.35)"/>
-          <!-- Abstract bar scene -->
-          <path d="M50 220 L250 220" stroke="rgba(201,168,76,0.15)" stroke-width="2"/>
-          <path d="M80 180 L80 220" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
-          <path d="M150 170 L150 220" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
-          <path d="M220 185 L220 220" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
-        </svg>
+        <img class="exp-bg" src="images/evening-light.webp" width="640" height="640" loading="lazy" decoding="async" alt="A red silk lantern glows beside a wooden lattice.">
         <div class="exp-overlay"></div>
         <div class="exp-hanzi">夜</div>
         <div class="exp-label">Evening Ambiance</div>
       </div>
     </div>
-    <div class="exp-cell reveal" style="grid-column: span 2;">
+    <div class="exp-cell reveal">
       <div class="exp-cell-inner">
-        <div class="exp-bg exp-bg-5"></div>
-        <svg viewBox="0 0 600 280" xmlns="http://www.w3.org/2000/svg" style="position:absolute;inset:0;width:100%;height:100%;">
-          <defs>
-            <linearGradient id="lg5" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#082010"/>
-              <stop offset="100%" stop-color="#101808"/>
-            </linearGradient>
-          </defs>
-          <rect width="600" height="280" fill="url(#lg5)"/>
-          <text x="300" y="180" text-anchor="middle" font-family="serif" font-size="160" fill="rgba(201,168,76,0.05)" font-weight="bold">味道</text>
-          <!-- Bamboo-like vertical lines -->
-          <line x1="80" y1="0" x2="80" y2="280" stroke="rgba(201,168,76,0.06)" stroke-width="6" stroke-linecap="round"/>
-          <line x1="100" y1="0" x2="100" y2="280" stroke="rgba(201,168,76,0.04)" stroke-width="3"/>
-          <line x1="500" y1="0" x2="500" y2="280" stroke="rgba(201,168,76,0.06)" stroke-width="6"/>
-          <line x1="520" y1="0" x2="520" y2="280" stroke="rgba(201,168,76,0.04)" stroke-width="3"/>
-          <!-- Bamboo nodes -->
-          <ellipse cx="80" cy="90" rx="12" ry="5" fill="none" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
-          <ellipse cx="80" cy="190" rx="12" ry="5" fill="none" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
-          <ellipse cx="500" cy="100" rx="12" ry="5" fill="none" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
-          <ellipse cx="500" cy="210" rx="12" ry="5" fill="none" stroke="rgba(201,168,76,0.1)" stroke-width="1"/>
-        </svg>
+        <img class="exp-bg" src="images/shared-table.webp" width="900" height="600" loading="lazy" decoding="async" alt="Dishes of noodles, wontons, cucumber and crispy pork shared around a table.">
         <div class="exp-overlay"></div>
         <div class="exp-label" style="font-size: 1.2rem;">The Full Experience</div>
       </div>
